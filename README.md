@@ -37,12 +37,9 @@ Technical test submission for a Front End Developer role. This app implements a 
 
 ## Data Source
 
-Restaurant and review data are served from local JSON files in `public/data`:
+Restaurant and review data are served from MockAPI.io.
 
-- `public/data/restaurants.json`
-- `public/data/reviews.json`
-
-The data is shaped like an open restaurant API response so the UI can support listing, filtering, detail pages, photos, categories, ratings, price range, open status, map data, and reviews.
+The MockAPI.io data is shaped like an open restaurant API response so the UI can support listing, filtering, detail pages, photos, categories, ratings, price range, open status, map data, and reviews.
 
 ## Login Credentials
 
@@ -77,30 +74,10 @@ http://localhost:3000
 npm run build
 ```
 
-## Test
+## Unit Testing
+
+This project uses Vitest for unit testing.
 
 ```bash
 npm run test
-```
-
-## Deployment
-
-This project is prepared for deployment on Netlify using `netlify.toml`.
-
-Netlify project URL:
-
-```txt
-TODO: add deployed Netlify URL
-```
-
-GitHub repository URL:
-
-```txt
-TODO: add GitHub repository URL
-```
-
-Required repository name format:
-
-```txt
-FrontendDevReactjs-NamaAnda
 ```
