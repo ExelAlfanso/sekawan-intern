@@ -7,9 +7,14 @@ import { RestaurantLoadMore } from "#/features/restaurants/components/restaurant
 import { RestaurantsProvider } from "#/features/restaurants/components/restaurants-provider.tsx";
 
 export const Route = createFileRoute("/")({
+  ssr: false,
   beforeLoad: () => {
     const auth = getClientAuth(store.getState().auth);
-    if (!(auth?.isAuthenticated && auth.username)) {
+    if (auth === null) {
+      return;
+    }
+
+    if (!(auth.isAuthenticated && auth.username)) {
       throw redirect({
         to: "/login",
       });

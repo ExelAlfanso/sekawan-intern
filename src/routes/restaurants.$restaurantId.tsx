@@ -4,9 +4,14 @@ import { getClientAuth, login } from "#/features/auth/store/auth-slice.ts";
 import { RestaurantDetail } from "#/features/restaurants/components/restaurant-detail.tsx";
 
 export const Route = createFileRoute("/restaurants/$restaurantId")({
+  ssr: false,
   beforeLoad: () => {
     const auth = getClientAuth(store.getState().auth);
-    if (!(auth?.isAuthenticated && auth.username)) {
+    if (auth === null) {
+      return;
+    }
+
+    if (!(auth.isAuthenticated && auth.username)) {
       throw redirect({
         to: "/login",
       });

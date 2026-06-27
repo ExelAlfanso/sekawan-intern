@@ -7,6 +7,27 @@ export interface AuthState {
 
 const signedOutState: AuthState = { isAuthenticated: false, username: null };
 
+type PersistedAuth = Partial<AuthState> & {
+  auth?: Partial<AuthState> & { isAuth?: boolean; isauth?: boolean };
+  isAuth?: boolean;
+  isauth?: boolean;
+};
+
+export const normalizePersistedAuth = (value: unknown): AuthState => {
+  if (!value || typeof value !== "object") {
+    return signedOutState;
+  }
+
+  const persisted = value as PersistedAuth;
+  const auth = persisted.auth ?? persisted;
+  const isAuthenticated =
+    auth.isAuthenticated ?? auth.isAuth ?? auth.isauth ?? false;
+
+  return isAuthenticated && auth.username
+    ? { isAuthenticated: true, username: auth.username }
+    : signedOutState;
+};
+
 export const loadPersistedAuth = (): AuthState => {
   if (typeof window === "undefined") {
     return signedOutState;
@@ -18,8 +39,7 @@ export const loadPersistedAuth = (): AuthState => {
       return signedOutState;
     }
 
-    const auth = JSON.parse(serializedAuth) as AuthState;
-    return auth.isAuthenticated && auth.username ? auth : signedOutState;
+    return normalizePersistedAuth(JSON.parse(serializedAuth));
   } catch {
     return signedOutState;
   }
