@@ -1,12 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { store } from "#/app/store.ts";
+import { getClientAuth, login } from "#/features/auth/store/auth-slice.ts";
 import { RestaurantFilter } from "#/features/restaurants/components/restaurant-filter.tsx";
-import {
-  RestaurantGrid,
-  RestaurantLoadMore,
-} from "#/features/restaurants/components/restaurant-grid.tsx";
+import { RestaurantGrid } from "#/features/restaurants/components/restaurant-grid.tsx";
+import { RestaurantLoadMore } from "#/features/restaurants/components/restaurant-load-more.tsx";
 import { RestaurantsProvider } from "#/features/restaurants/components/restaurants-provider.tsx";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    const auth = getClientAuth(store.getState().auth);
+    if (!(auth?.isAuthenticated && auth.username)) {
+      throw redirect({
+        to: "/login",
+      });
+    }
+
+    store.dispatch(login(auth.username));
+  },
+  component: Home,
+});
 
 function Home() {
   return (

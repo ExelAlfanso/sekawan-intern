@@ -3,7 +3,7 @@ import { StarRating } from "./star-rating.tsx";
 
 export function ReviewCard({ review }: { review: Review }) {
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="flex flex-col gap-3 border border-gray-200 bg-white p-5 shadow-sm">
       <div className="flex items-center gap-3">
         <img
           alt={review.name}

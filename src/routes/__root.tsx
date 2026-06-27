@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Provider as ReduxProvider } from "react-redux";
 import { store } from "#/app/store.ts";
+import { Header } from "#/components/layout/header.tsx";
 import appCss from "../globals.css?url";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
@@ -26,7 +27,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Restaurants — Sekawan Intern",
+        title: "Restaurants Listing App",
       },
     ],
     links: [
@@ -46,7 +47,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <ReduxProvider store={store}>{children}</ReduxProvider>
+        <ReduxProvider store={store}>
+          <Header />
+          {children}
+        </ReduxProvider>
         <TanStackDevtools
           config={{
             position: "bottom-right",

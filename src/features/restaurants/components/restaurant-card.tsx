@@ -42,12 +42,12 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
             <span
               className={cn(
                 "inline-block h-2 w-2 rounded-full",
-                restaurant.isOpen ? "bg-accent-open" : "bg-accent-closed",
+                restaurant.isOpen ? "bg-accent-open" : "bg-accent-closed"
               )}
             />
             <span
               className={cn(
-                restaurant.isOpen ? "text-accent-open" : "text-accent-closed",
+                restaurant.isOpen ? "text-accent-open" : "text-accent-closed"
               )}
             >
               {" "}

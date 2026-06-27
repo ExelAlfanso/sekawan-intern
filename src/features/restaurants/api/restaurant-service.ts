@@ -18,7 +18,7 @@ export interface GetRestaurantsResponse {
 export async function getRestaurants(
   params: GetRestaurantsParams = {}
 ): Promise<GetRestaurantsResponse> {
-  const { data } = await apiClient.get<Restaurant[]>("/restaurants.json");
+  const { data } = await apiClient.get<Restaurant[]>("/restaurants");
 
   // Extract all categories before filtering
   const allCategoriesSet = new Set<string>();
@@ -64,13 +64,13 @@ export async function getRestaurants(
 export async function getRestaurantById(
   id: string
 ): Promise<Restaurant | undefined> {
-  const { data } = await apiClient.get<Restaurant[]>("/restaurants.json");
+  const { data } = await apiClient.get<Restaurant[]>("/restaurants");
   return data.find((r) => r.id === id);
 }
 
 export async function getReviewsByRestaurantId(
   restaurantId: string
 ): Promise<Review[]> {
-  const { data } = await apiClient.get<Review[]>("/reviews.json");
+  const { data } = await apiClient.get<Review[]>("/reviews");
   return data.filter((r) => r.restaurantId === restaurantId);
 }

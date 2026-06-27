@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, MapPin } from "lucide-react";
+import { Suspense } from "react";
 import { cn } from "#/lib/utils.ts";
 import { useRestaurantDetail } from "../hooks/use-restaurant-detail.ts";
-import { useRestaurantReviews } from "../hooks/use-restaurant-reviews.ts";
-import { ReviewCard } from "./review-card.tsx";
+import { RestaurantMap } from "./restaurant-map.tsx";
+import { RestaurantReviews } from "./restaurant-reviews.tsx";
+import { ReviewsSkeleton } from "./reviews-skeleton.tsx";
 import { StarRating } from "./star-rating.tsx";
 
 export function RestaurantDetail({ restaurantId }: { restaurantId: string }) {
@@ -12,8 +14,6 @@ export function RestaurantDetail({ restaurantId }: { restaurantId: string }) {
     isLoading: isLoadingDetail,
     isError: isErrorDetail,
   } = useRestaurantDetail(restaurantId);
-  const { data: reviews = [], isLoading: isLoadingReviews } =
-    useRestaurantReviews(restaurantId);
 
   if (isLoadingDetail) {
     return (
@@ -65,7 +65,7 @@ export function RestaurantDetail({ restaurantId }: { restaurantId: string }) {
         {/* Main Content */}
         <div className="space-y-8">
           {/* Hero Image */}
-          <div className="overflow-hidden rounded-2xl bg-gray-100">
+          <div className="overflow-hidden bg-gray-100">
             <img
               alt={restaurant.name}
               className="aspect-video w-full object-cover"
@@ -133,13 +133,15 @@ export function RestaurantDetail({ restaurantId }: { restaurantId: string }) {
           {/* Reviews Section */}
           <div>
             <h2 className="mb-6 font-bold text-2xl text-gray-900">Reviews</h2>
-            {renderReviews()}
+            <Suspense fallback={<ReviewsSkeleton />}>
+              <RestaurantReviews restaurantId={restaurantId} />
+            </Suspense>
           </div>
         </div>
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="border border-gray-200 bg-white p-6 shadow-sm">
             <h3 className="mb-4 font-bold text-gray-900 text-lg">Categories</h3>
             <div className="flex flex-wrap gap-2">
               {restaurant.categories.map((category) => (
@@ -152,35 +154,20 @@ export function RestaurantDetail({ restaurantId }: { restaurantId: string }) {
               ))}
             </div>
           </div>
+
+          {/* Map */}
+          <div className="overflow-hidden border border-gray-200 bg-white shadow-sm">
+            <h3 className="px-6 pt-6 pb-4 font-bold text-gray-900 text-lg">
+              Location
+            </h3>
+            <RestaurantMap
+              latitude={restaurant.latitude}
+              longitude={restaurant.longitude}
+              name={restaurant.name}
+            />
+          </div>
         </div>
       </div>
     </div>
   );
-
-  function renderReviews() {
-    if (isLoadingReviews) {
-      return (
-        <div className="space-y-4">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div
-              className="h-32 w-full animate-pulse rounded-lg bg-gray-100"
-              key={`review-skeleton-${i.toString()}`}
-            />
-          ))}
-        </div>
-      );
-    }
-
-    if (reviews.length > 0) {
-      return (
-        <div className="space-y-4">
-          {reviews.map((review) => (
-            <ReviewCard key={review.id} review={review} />
-          ))}
-        </div>
-      );
-    }
-
-    return <p className="text-gray-500 italic">No reviews yet.</p>;
-  }
 }

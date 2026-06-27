@@ -16,7 +16,7 @@ export function RestaurantFilter() {
 
       {/* Open Now Toggle */}
       <label
-        className="flex cursor-pointer select-none items-center gap-2 border-gray-200 border-b bg-white px-3 py-1.5 text-sm transition-colors hover:border-gray-400 focus-within:border-primary"
+        className="flex cursor-pointer select-none items-center gap-2 border-gray-200 border-b bg-white px-3 py-1.5 text-sm transition-colors focus-within:border-primary hover:border-gray-400"
         htmlFor="open-now-toggle"
       >
         <input
@@ -75,7 +75,7 @@ export function RestaurantFilter() {
       <button
         className={cn(
           "ml-auto cursor-pointer border border-primary px-10 py-2 font-medium text-primary text-sm transition-colors hover:text-primary/80 disabled:text-gray-200",
-          `${hasActiveFilters ? "border-primary" : "border-gray-200"}`,
+          `${hasActiveFilters ? "border-primary" : "border-gray-200"}`
         )}
         disabled={!hasActiveFilters}
         onClick={actions.clearFilters}

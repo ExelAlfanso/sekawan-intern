@@ -4,6 +4,8 @@ export interface Restaurant {
   description?: string;
   id: string;
   isOpen: boolean;
+  latitude: number;
+  longitude: number;
   name: string;
   photos: string[];
   priceRange: string;
