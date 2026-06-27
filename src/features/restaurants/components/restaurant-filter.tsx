@@ -1,3 +1,4 @@
+import { cn } from "#/lib/utils.ts";
 import { useRestaurantsContext } from "./restaurants-provider.tsx";
 
 const PRICE_OPTIONS = ["$", "$$", "$$$", "$$$$"];
@@ -15,30 +16,22 @@ export function RestaurantFilter() {
 
       {/* Open Now Toggle */}
       <label
-        className="flex cursor-pointer select-none items-center gap-2 rounded-md border border-gray-200 px-3 py-1.5 text-sm transition-colors hover:border-gray-400 data-[active=true]:border-primary data-[active=true]:bg-primary/5"
-        data-active={filters.openNow}
+        className="flex cursor-pointer select-none items-center gap-2 border-gray-200 border-b bg-white px-3 py-1.5 text-sm transition-colors hover:border-gray-400 focus-within:border-primary"
         htmlFor="open-now-toggle"
       >
         <input
           checked={filters.openNow}
-          className="sr-only"
+          className="h-4 w-4 cursor-pointer accent-primary"
           id="open-now-toggle"
           onChange={(e) => actions.setOpenNow(e.target.checked)}
-          type="checkbox"
-        />
-        <span
-          className="flex h-4 w-7 items-center rounded-full px-0.5 transition-colors"
-          style={{
-            backgroundColor: filters.openNow ? "#002B56" : "#d1d5db",
+          onClick={(e) => {
+            if (filters.openNow) {
+              e.preventDefault();
+              actions.setOpenNow(false);
+            }
           }}
-        >
-          <span
-            className="block h-3 w-3 rounded-full bg-white shadow-sm transition-transform"
-            style={{
-              transform: filters.openNow ? "translateX(12px)" : "translateX(0)",
-            }}
-          />
-        </span>
+          type="radio"
+        />
         Open Now
       </label>
 
@@ -84,16 +77,17 @@ export function RestaurantFilter() {
         ))}
       </select>
 
-      {/* Clear All */}
-      {hasActiveFilters ? (
-        <button
-          className="ml-auto cursor-pointer font-medium text-primary text-sm transition-colors hover:text-primary/80"
-          onClick={actions.clearFilters}
-          type="button"
-        >
-          CLEAR ALL
-        </button>
-      ) : null}
+      <button
+        className={cn(
+          "ml-auto cursor-pointer border border-primary px-10 py-2 font-medium text-primary text-sm transition-colors hover:text-primary/80 disabled:text-gray-200",
+          `${hasActiveFilters ? "border-primary" : "border-gray-200"}`,
+        )}
+        disabled={!hasActiveFilters}
+        onClick={actions.clearFilters}
+        type="button"
+      >
+        CLEAR ALL
+      </button>
     </div>
   );
 }
