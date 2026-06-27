@@ -23,13 +23,8 @@ export function RestaurantFilter() {
           checked={filters.openNow}
           className="h-4 w-4 cursor-pointer accent-primary"
           id="open-now-toggle"
-          onChange={(e) => actions.setOpenNow(e.target.checked)}
-          onClick={(e) => {
-            if (filters.openNow) {
-              e.preventDefault();
-              actions.setOpenNow(false);
-            }
-          }}
+          onClick={() => actions.setOpenNow(!filters.openNow)}
+          readOnly
           type="radio"
         />
         Open Now

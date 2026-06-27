@@ -42,12 +42,12 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
             <span
               className={cn(
                 "inline-block h-2 w-2 rounded-full",
-                restaurant.isOpen ? "bg-accent-open" : "bg-accent-closed"
+                restaurant.isOpen ? "bg-accent-open" : "bg-accent-closed",
               )}
             />
             <span
               className={cn(
-                restaurant.isOpen ? "text-accent-open" : "text-accent-closed"
+                restaurant.isOpen ? "text-accent-open" : "text-accent-closed",
               )}
             >
               {" "}
@@ -59,7 +59,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
 
       {/* Learn More */}
       <Link
-        className="mt-3 block w-full rounded-sm bg-primary px-4 py-2 text-center font-bold text-white text-xs tracking-wider no-underline transition-colors hover:bg-primary/90"
+        className="mt-3 block w-full bg-primary px-5 py-3 text-center font-bold text-white text-xs tracking-wider no-underline transition-colors hover:bg-primary/90"
         params={{ restaurantId: restaurant.id }}
         to="/restaurants/$restaurantId"
       >

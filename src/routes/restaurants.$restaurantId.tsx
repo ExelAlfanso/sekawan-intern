@@ -1,15 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { RestaurantDetail } from "#/features/restaurants/components/restaurant-detail.tsx";
 
 export const Route = createFileRoute("/restaurants/$restaurantId")({
-  component: RestaurantDetail,
+  component: RestaurantDetailRoute,
 });
 
-function RestaurantDetail() {
+function RestaurantDetailRoute() {
   const { restaurantId } = Route.useParams();
-
-  return (
-    <main className="page-wrap py-10">
-      <h1 className="font-bold text-3xl">Restaurant Detail: {restaurantId}</h1>
-    </main>
-  );
+  return <RestaurantDetail restaurantId={restaurantId} />;
 }

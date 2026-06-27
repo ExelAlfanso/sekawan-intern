@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star, StarHalf } from "lucide-react";
 import { cn } from "#/lib/utils.ts";
 
 interface StarRatingProps {
@@ -17,12 +17,18 @@ export function StarRating({ rating, maxStars = 5 }: StarRatingProps) {
         const filled = i < Math.floor(rating);
         const halfFilled = !filled && i < rating;
 
-        let starClass = "fill-gray-200 text-gray-300";
-        if (filled) {
-          starClass = "fill-primary text-primary";
-        } else if (halfFilled) {
-          starClass = "fill-primary/50 text-primary";
+        if (halfFilled) {
+          return (
+            <div className="relative h-3.5 w-3.5" key={`star-${i.toString()}`}>
+              <Star className="absolute top-0 left-0 h-3.5 w-3.5 fill-gray-200 text-gray-300" />
+              <StarHalf className="absolute top-0 left-0 h-3.5 w-3.5 fill-primary text-primary" />
+            </div>
+          );
         }
+
+        const starClass = filled
+          ? "fill-primary text-primary"
+          : "fill-gray-200 text-gray-300";
 
         return (
           <Star
