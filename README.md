@@ -1,4 +1,4 @@
-# FrontendDevReactjs-NamaAnda
+# FrontendDevReactjs-ExelBoyAlfanso
 
 Technical test submission for a Front End Developer role. This app implements a restaurant listing and detail view using React.
 
