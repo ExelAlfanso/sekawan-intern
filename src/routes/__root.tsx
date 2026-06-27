@@ -46,9 +46,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <ReduxProvider store={store}>
-          {children}
-        </ReduxProvider>
+        <ReduxProvider store={store}>{children}</ReduxProvider>
         <TanStackDevtools
           config={{
             position: "bottom-right",

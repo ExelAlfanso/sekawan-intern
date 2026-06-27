@@ -1,9 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 interface FilterState {
+  category: string;
   openNow: boolean;
   priceRange: string;
-  category: string;
 }
 
 const initialState: FilterState = {

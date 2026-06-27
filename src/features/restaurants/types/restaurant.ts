@@ -1,20 +1,20 @@
 export interface Restaurant {
+  address?: string;
+  categories: string[];
+  description?: string;
   id: string;
+  isOpen: boolean;
   name: string;
   photos: string[];
-  categories: string[];
-  rating: number;
   priceRange: string;
-  isOpen: boolean;
-  address?: string;
-  description?: string;
+  rating: number;
 }
 
 export interface Review {
   id: string;
-  restaurantId: string;
-  name: string;
   image: string;
+  name: string;
   rating: number;
+  restaurantId: string;
   text: string;
 }
