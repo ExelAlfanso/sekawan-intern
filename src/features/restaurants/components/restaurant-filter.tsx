@@ -44,7 +44,7 @@ export function RestaurantFilter() {
 
       {/* Price Filter */}
       <select
-        className="cursor-pointer appearance-none rounded-md border border-gray-200 bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-primary focus:outline-none"
+        className="cursor-pointer appearance-none border-gray-200 border-b bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-primary focus:outline-none"
         id="price-filter"
         onChange={(e) => actions.setPriceRange(e.target.value)}
         style={{
@@ -65,7 +65,7 @@ export function RestaurantFilter() {
 
       {/* Categories Filter */}
       <select
-        className="cursor-pointer appearance-none rounded-md border border-gray-200 bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-primary focus:outline-none"
+        className="cursor-pointer appearance-none border-gray-200 border-b bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-primary focus:outline-none"
         id="category-filter"
         onChange={(e) => actions.setCategory(e.target.value)}
         style={{
