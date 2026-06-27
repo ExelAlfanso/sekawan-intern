@@ -1,16 +1,64 @@
 import apiClient from "#/lib/axios.ts";
 import type { Restaurant, Review } from "../types/restaurant.ts";
 
-export async function getRestaurants(category?: string): Promise<Restaurant[]> {
+export interface GetRestaurantsParams {
+  category?: string;
+  cursor?: number;
+  limit?: number;
+  openNow?: boolean;
+  priceRange?: string;
+}
+
+export interface GetRestaurantsResponse {
+  allCategories: string[];
+  data: Restaurant[];
+  nextCursor: number | null;
+}
+
+export async function getRestaurants(
+  params: GetRestaurantsParams = {}
+): Promise<GetRestaurantsResponse> {
   const { data } = await apiClient.get<Restaurant[]>("/restaurants.json");
 
-  if (category) {
-    return data.filter((r) =>
-      r.categories.some((c) => c.toLowerCase() === category.toLowerCase())
+  // Extract all categories before filtering
+  const allCategoriesSet = new Set<string>();
+  for (const r of data) {
+    for (const c of r.categories) {
+      allCategoriesSet.add(c);
+    }
+  }
+  const allCategories = [...allCategoriesSet].sort();
+
+  // Apply filters
+  let filtered = data;
+
+  if (params.category) {
+    const filterCat = params.category.toLowerCase();
+    filtered = filtered.filter((r) =>
+      r.categories.some((c) => c.toLowerCase() === filterCat)
     );
   }
 
-  return data;
+  if (params.openNow) {
+    filtered = filtered.filter((r) => r.isOpen);
+  }
+
+  if (params.priceRange) {
+    filtered = filtered.filter((r) => r.priceRange === params.priceRange);
+  }
+
+  // Pagination
+  const cursor = params.cursor || 0;
+  const limit = params.limit || 8;
+  const sliced = filtered.slice(cursor, cursor + limit);
+
+  const nextCursor = cursor + limit < filtered.length ? cursor + limit : null;
+
+  return {
+    data: sliced,
+    nextCursor,
+    allCategories,
+  };
 }
 
 export async function getRestaurantById(

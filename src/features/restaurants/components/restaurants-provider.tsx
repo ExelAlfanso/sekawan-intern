@@ -1,4 +1,4 @@
-import { createContext, use, useMemo, useState } from "react";
+import { createContext, use, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "#/app/store.ts";
 import { useRestaurants } from "../hooks/use-restaurants.ts";
 import {
@@ -9,8 +9,6 @@ import {
 } from "../store/filter-slice.ts";
 import type { Restaurant } from "../types/restaurant.ts";
 
-const ITEMS_PER_PAGE = 8;
-
 interface RestaurantsState {
   allCategories: string[];
   filters: {
@@ -20,6 +18,7 @@ interface RestaurantsState {
   };
   hasMore: boolean;
   isError: boolean;
+  isFetchingNextPage: boolean;
   isLoading: boolean;
   restaurants: Restaurant[];
 }
@@ -56,41 +55,26 @@ export function RestaurantsProvider({
 }) {
   const dispatch = useAppDispatch();
   const filters = useAppSelector((s) => s.filters);
-  const [displayCount, setDisplayCount] = useState(ITEMS_PER_PAGE);
 
-  const categoryParam = filters.category || undefined;
   const {
-    data: rawRestaurants = [],
+    data,
     isLoading,
     isError,
-  } = useRestaurants(categoryParam);
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useRestaurants({
+    category: filters.category,
+    openNow: filters.openNow,
+    priceRange: filters.priceRange,
+  });
 
-  const allCategories = useMemo(() => {
-    const cats = new Set<string>();
-    for (const r of rawRestaurants) {
-      for (const c of r.categories) {
-        cats.add(c);
-      }
-    }
-    return [...cats].sort();
-  }, [rawRestaurants]);
+  const displayed = useMemo(
+    () => data?.pages.flatMap((p) => p.data) || [],
+    [data]
+  );
 
-  const filtered = useMemo(() => {
-    let result = rawRestaurants;
-
-    if (filters.openNow) {
-      result = result.filter((r) => r.isOpen);
-    }
-
-    if (filters.priceRange) {
-      result = result.filter((r) => r.priceRange === filters.priceRange);
-    }
-
-    return result;
-  }, [rawRestaurants, filters.openNow, filters.priceRange]);
-
-  const displayed = filtered.slice(0, displayCount);
-  const hasMore = displayCount < filtered.length;
+  const allCategories = data?.pages[0]?.allCategories || [];
 
   const contextValue = useMemo<RestaurantsContextValue>(
     () => ({
@@ -98,8 +82,9 @@ export function RestaurantsProvider({
         restaurants: displayed,
         allCategories,
         isLoading,
+        isFetchingNextPage,
         isError,
-        hasMore,
+        hasMore: !!hasNextPage,
         filters: {
           openNow: filters.openNow,
           priceRange: filters.priceRange,
@@ -111,16 +96,24 @@ export function RestaurantsProvider({
         setPriceRange: (v) => dispatch(setPriceRange(v)),
         setCategory: (v) => {
           dispatch(setCategory(v));
-          setDisplayCount(ITEMS_PER_PAGE);
         },
         clearFilters: () => {
           dispatch(clearFilters());
-          setDisplayCount(ITEMS_PER_PAGE);
         },
-        loadMore: () => setDisplayCount((prev) => prev + ITEMS_PER_PAGE),
+        loadMore: () => fetchNextPage(),
       },
     }),
-    [displayed, allCategories, isLoading, isError, hasMore, filters, dispatch]
+    [
+      displayed,
+      allCategories,
+      isLoading,
+      isFetchingNextPage,
+      isError,
+      hasNextPage,
+      filters,
+      dispatch,
+      fetchNextPage,
+    ]
   );
 
   return (

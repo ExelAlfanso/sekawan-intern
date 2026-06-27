@@ -68,11 +68,12 @@ export function RestaurantLoadMore() {
   return (
     <div className="flex justify-center pt-8 pb-4">
       <button
-        className="cursor-pointer rounded-sm border-2 border-primary bg-transparent px-10 py-2.5 font-bold text-primary text-xs uppercase tracking-widest transition-colors hover:bg-primary hover:text-white"
+        className="cursor-pointer rounded-sm border-2 border-primary bg-transparent px-10 py-2.5 font-bold text-primary text-xs uppercase tracking-widest transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={state.isFetchingNextPage}
         onClick={actions.loadMore}
         type="button"
       >
-        LOAD MORE
+        {state.isFetchingNextPage ? "LOADING..." : "LOAD MORE"}
       </button>
     </div>
   );
