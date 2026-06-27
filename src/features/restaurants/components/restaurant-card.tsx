@@ -40,20 +40,21 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
         <div className="flex items-center gap-1.5 text-xs">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              restaurant.isOpen ? "bg-teal-500" : "bg-red-500"
+              restaurant.isOpen ? "bg-accent-open" : "bg-accent-closed"
             }`}
           />
           <span
-            className={restaurant.isOpen ? "text-teal-700" : "text-red-600"}
-          >
-            {restaurant.isOpen ? "OPEN NOW" : "CLOSED"}
+            className={
+              restaurant.isOpen ? "text-accent-open" : "text-accent-closed"
+            }
+          >  {restaurant.isOpen ? "OPEN NOW" : "CLOSED"}
           </span>
         </div>
       </div>
 
       {/* Learn More */}
       <Link
-        className="mt-3 block w-full rounded-sm bg-[#1b2e4b] px-4 py-2 text-center font-bold text-white text-xs tracking-wider no-underline transition-colors hover:bg-[#2a4268]"
+        className="mt-3 block w-full rounded-sm bg-primary px-4 py-2 text-center text-xs font-bold tracking-wider text-white no-underline transition-colors hover:bg-primary/90"
         params={{ restaurantId: restaurant.id }}
         to="/restaurants/$restaurantId"
       >

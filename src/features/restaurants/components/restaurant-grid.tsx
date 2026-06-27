@@ -68,7 +68,7 @@ export function RestaurantLoadMore() {
   return (
     <div className="flex justify-center pt-8 pb-4">
       <button
-        className="cursor-pointer rounded-sm border-2 border-[#1b2e4b] bg-transparent px-10 py-2.5 font-bold text-[#1b2e4b] text-xs uppercase tracking-widest transition-colors hover:bg-[#1b2e4b] hover:text-white"
+        className="cursor-pointer rounded-sm border-2 border-primary bg-transparent px-10 py-2.5 font-bold text-primary text-xs uppercase tracking-widest transition-colors hover:bg-primary hover:text-white"
         onClick={actions.loadMore}
         type="button"
       >

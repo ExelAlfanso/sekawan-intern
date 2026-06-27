@@ -8,8 +8,8 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Provider as ReduxProvider } from "react-redux";
 import { store } from "#/app/store.ts";
+import appCss from "../globals.css?url";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
-import appCss from "../styles.css?url";
 
 interface MyRouterContext {
   queryClient: QueryClient;

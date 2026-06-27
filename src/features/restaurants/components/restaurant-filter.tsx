@@ -15,7 +15,7 @@ export function RestaurantFilter() {
 
       {/* Open Now Toggle */}
       <label
-        className="flex cursor-pointer select-none items-center gap-2 rounded-md border border-gray-200 px-3 py-1.5 text-sm transition-colors hover:border-gray-400 data-[active=true]:border-blue-900 data-[active=true]:bg-blue-900/5"
+        className="flex cursor-pointer select-none items-center gap-2 rounded-md border border-gray-200 px-3 py-1.5 text-sm transition-colors hover:border-gray-400 data-[active=true]:border-primary data-[active=true]:bg-primary/5"
         data-active={filters.openNow}
         htmlFor="open-now-toggle"
       >
@@ -29,7 +29,7 @@ export function RestaurantFilter() {
         <span
           className="flex h-4 w-7 items-center rounded-full px-0.5 transition-colors"
           style={{
-            backgroundColor: filters.openNow ? "#1b2e4b" : "#d1d5db",
+            backgroundColor: filters.openNow ? "#002B56" : "#d1d5db",
           }}
         >
           <span
@@ -44,7 +44,7 @@ export function RestaurantFilter() {
 
       {/* Price Filter */}
       <select
-        className="cursor-pointer appearance-none rounded-md border border-gray-200 bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-blue-900 focus:outline-none"
+        className="cursor-pointer appearance-none rounded-md border border-gray-200 bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-primary focus:outline-none"
         id="price-filter"
         onChange={(e) => actions.setPriceRange(e.target.value)}
         style={{
@@ -65,7 +65,7 @@ export function RestaurantFilter() {
 
       {/* Categories Filter */}
       <select
-        className="cursor-pointer appearance-none rounded-md border border-gray-200 bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-blue-900 focus:outline-none"
+        className="cursor-pointer appearance-none rounded-md border border-gray-200 bg-white px-3 py-1.5 pr-8 text-sm transition-colors hover:border-gray-400 focus:border-primary focus:outline-none"
         id="category-filter"
         onChange={(e) => actions.setCategory(e.target.value)}
         style={{
@@ -87,7 +87,7 @@ export function RestaurantFilter() {
       {/* Clear All */}
       {hasActiveFilters ? (
         <button
-          className="ml-auto cursor-pointer font-medium text-blue-900 text-sm transition-colors hover:text-blue-700"
+          className="ml-auto cursor-pointer font-medium text-primary text-sm transition-colors hover:text-primary/80"
           onClick={actions.clearFilters}
           type="button"
         >
