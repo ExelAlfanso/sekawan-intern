@@ -5,8 +5,10 @@
     "photos": [
       "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop"
     ],
-    "categories": ["Italian"],
-    "rating": 4.0,
+    "categories": [
+      "Italian"
+    ],
+    "rating": 4,
     "priceRange": "$$$$",
     "isOpen": true,
     "address": "123 Main Street, Jakarta",
@@ -18,7 +20,9 @@
     "photos": [
       "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop"
     ],
-    "categories": ["American"],
+    "categories": [
+      "American"
+    ],
     "rating": 4.5,
     "priceRange": "$",
     "isOpen": false,
@@ -31,7 +35,9 @@
     "photos": [
       "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop"
     ],
-    "categories": ["Japanese"],
+    "categories": [
+      "Japanese"
+    ],
     "rating": 4.5,
     "priceRange": "$",
     "isOpen": true,
@@ -44,7 +50,9 @@
     "photos": [
       "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop"
     ],
-    "categories": ["Mexican"],
+    "categories": [
+      "Mexican"
+    ],
     "rating": 3.5,
     "priceRange": "$$",
     "isOpen": true,
@@ -57,7 +65,9 @@
     "photos": [
       "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&h=400&fit=crop"
     ],
-    "categories": ["American"],
+    "categories": [
+      "American"
+    ],
     "rating": 3.5,
     "priceRange": "$",
     "isOpen": false,
@@ -70,7 +80,9 @@
     "photos": [
       "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&h=400&fit=crop"
     ],
-    "categories": ["Mexican"],
+    "categories": [
+      "Mexican"
+    ],
     "rating": 4.5,
     "priceRange": "$$$",
     "isOpen": true,
@@ -83,8 +95,10 @@
     "photos": [
       "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=600&h=400&fit=crop"
     ],
-    "categories": ["Italian"],
-    "rating": 4.0,
+    "categories": [
+      "Italian"
+    ],
+    "rating": 4,
     "priceRange": "$$",
     "isOpen": true,
     "address": "147 Tuscany Drive, Jakarta",
@@ -96,8 +110,250 @@
     "photos": [
       "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&h=400&fit=crop"
     ],
-    "categories": ["Chinese"],
-    "rating": 3.0,
+    "categories": [
+      "Chinese"
+    ],
+    "rating": 3,
+    "priceRange": "$$$$",
+    "isOpen": true,
+    "address": "258 Dragon Gate, Jakarta",
+    "description": "Traditional Cantonese restaurant known for dim sum, Peking duck, and hand-pulled noodles."
+  },
+  {
+    "id": "9",
+    "name": "Very Long Name Restaurants Number 1 In Line (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Italian"
+    ],
+    "rating": 4,
+    "priceRange": "$$$$",
+    "isOpen": true,
+    "address": "123 Main Street, Jakarta",
+    "description": "An elegant Italian restaurant offering handmade pasta, wood-fired pizza, and an extensive wine collection in a warm, rustic ambiance."
+  },
+  {
+    "id": "10",
+    "name": "Restaurants 2 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "American"
+    ],
+    "rating": 4.5,
+    "priceRange": "$",
+    "isOpen": false,
+    "address": "456 Oak Avenue, Jakarta",
+    "description": "A classic American diner serving juicy burgers, crispy fries, and thick milkshakes in a retro-themed setting."
+  },
+  {
+    "id": "11",
+    "name": "Restaurants 3 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Japanese"
+    ],
+    "rating": 4.5,
+    "priceRange": "$",
+    "isOpen": true,
+    "address": "789 Sakura Lane, Jakarta",
+    "description": "Authentic Japanese cuisine featuring fresh sushi, ramen, and seasonal kaiseki dishes prepared by master chefs."
+  },
+  {
+    "id": "12",
+    "name": "Restaurants 4 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Mexican"
+    ],
+    "rating": 3.5,
+    "priceRange": "$$",
+    "isOpen": true,
+    "address": "321 Fiesta Road, Jakarta",
+    "description": "Vibrant Mexican eatery with hand-pressed tortillas, sizzling fajitas, and margaritas made from fresh citrus."
+  },
+  {
+    "id": "13",
+    "name": "Restaurants 5 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "American"
+    ],
+    "rating": 3.5,
+    "priceRange": "$",
+    "isOpen": false,
+    "address": "654 Liberty Blvd, Jakarta",
+    "description": "Laid-back American grill specializing in smoked ribs, craft beers, and live music on weekend nights."
+  },
+  {
+    "id": "14",
+    "name": "Restaurants 6 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Mexican"
+    ],
+    "rating": 4.5,
+    "priceRange": "$$$",
+    "isOpen": true,
+    "address": "987 Pueblo Street, Jakarta",
+    "description": "Upscale Mexican dining with mole sauces, ceviche, and mezcal cocktails in an artfully decorated space."
+  },
+  {
+    "id": "15",
+    "name": "Restaurants 7 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Italian"
+    ],
+    "rating": 4,
+    "priceRange": "$$",
+    "isOpen": true,
+    "address": "147 Tuscany Drive, Jakarta",
+    "description": "Cozy trattoria with stone-oven pizzas, fresh bruschetta, and homemade tiramisu in a candlelit setting."
+  },
+  {
+    "id": "16",
+    "name": "Restaurants 8 (Branch 2)",
+    "photos": [
+      "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Chinese"
+    ],
+    "rating": 3,
+    "priceRange": "$$$$",
+    "isOpen": true,
+    "address": "258 Dragon Gate, Jakarta",
+    "description": "Traditional Cantonese restaurant known for dim sum, Peking duck, and hand-pulled noodles."
+  },
+  {
+    "id": "17",
+    "name": "Very Long Name Restaurants Number 1 In Line (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Italian"
+    ],
+    "rating": 4,
+    "priceRange": "$$$$",
+    "isOpen": true,
+    "address": "123 Main Street, Jakarta",
+    "description": "An elegant Italian restaurant offering handmade pasta, wood-fired pizza, and an extensive wine collection in a warm, rustic ambiance."
+  },
+  {
+    "id": "18",
+    "name": "Restaurants 2 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "American"
+    ],
+    "rating": 4.5,
+    "priceRange": "$",
+    "isOpen": false,
+    "address": "456 Oak Avenue, Jakarta",
+    "description": "A classic American diner serving juicy burgers, crispy fries, and thick milkshakes in a retro-themed setting."
+  },
+  {
+    "id": "19",
+    "name": "Restaurants 3 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Japanese"
+    ],
+    "rating": 4.5,
+    "priceRange": "$",
+    "isOpen": true,
+    "address": "789 Sakura Lane, Jakarta",
+    "description": "Authentic Japanese cuisine featuring fresh sushi, ramen, and seasonal kaiseki dishes prepared by master chefs."
+  },
+  {
+    "id": "20",
+    "name": "Restaurants 4 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Mexican"
+    ],
+    "rating": 3.5,
+    "priceRange": "$$",
+    "isOpen": true,
+    "address": "321 Fiesta Road, Jakarta",
+    "description": "Vibrant Mexican eatery with hand-pressed tortillas, sizzling fajitas, and margaritas made from fresh citrus."
+  },
+  {
+    "id": "21",
+    "name": "Restaurants 5 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "American"
+    ],
+    "rating": 3.5,
+    "priceRange": "$",
+    "isOpen": false,
+    "address": "654 Liberty Blvd, Jakarta",
+    "description": "Laid-back American grill specializing in smoked ribs, craft beers, and live music on weekend nights."
+  },
+  {
+    "id": "22",
+    "name": "Restaurants 6 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Mexican"
+    ],
+    "rating": 4.5,
+    "priceRange": "$$$",
+    "isOpen": true,
+    "address": "987 Pueblo Street, Jakarta",
+    "description": "Upscale Mexican dining with mole sauces, ceviche, and mezcal cocktails in an artfully decorated space."
+  },
+  {
+    "id": "23",
+    "name": "Restaurants 7 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Italian"
+    ],
+    "rating": 4,
+    "priceRange": "$$",
+    "isOpen": true,
+    "address": "147 Tuscany Drive, Jakarta",
+    "description": "Cozy trattoria with stone-oven pizzas, fresh bruschetta, and homemade tiramisu in a candlelit setting."
+  },
+  {
+    "id": "24",
+    "name": "Restaurants 8 (Branch 3)",
+    "photos": [
+      "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&h=400&fit=crop"
+    ],
+    "categories": [
+      "Chinese"
+    ],
+    "rating": 3,
     "priceRange": "$$$$",
     "isOpen": true,
     "address": "258 Dragon Gate, Jakarta",
